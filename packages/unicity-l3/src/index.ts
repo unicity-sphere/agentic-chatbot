@@ -31,6 +31,12 @@ async function initSphere() {
         jsonContent: raw,
         nametag: config.nametag,
         groupChat: true,
+        // Since SDK 0.17.4 an import over an existing wallet is refused unless this is
+        // set (sphere-sdk#801). Dropping import-wallet.json into the data dir IS the
+        // operator asking for that replacement, and the file is renamed to .done right
+        // after, so it happens once. Keep a backup of the wallet being replaced: the
+        // clear runs before the new wallet is brought up.
+        overwrite: true,
       });
       if (!result.success) {
         throw new Error(`Import failed: ${result.error}`);
