@@ -33,11 +33,8 @@ export class SphereBot {
     console.log(`${this.prefix} Creating providers (network=${this.config.network}, dataDir=${this.config.dataDir})...`);
 
     // Messaging-only bot: Nostr transport (DMs / group chat / nametag) plus the
-    // oracle the v2 engine needs for the best-effort Unicity-ID mint inside
-    // registerNametag. `network` is required on 0.9.x (testnet2). The aggregator
-    // apiKey is injected when provided (AGGREGATOR_KEY); testnet2 has a public
-    // default, so it is optional for this non-paying bot. No wallet-api wrapper —
-    // this bot never sends or receives tokens.
+    // oracle. The aggregator apiKey is injected when provided (AGGREGATOR_KEY);
+    // testnet2 has a public default, so it is optional for this non-paying bot.
     const providers = createNodeProviders({
       network: this.config.network,
       dataDir: this.config.dataDir,
@@ -54,6 +51,13 @@ export class SphereBot {
     const { sphere, created, generatedMnemonic } = await Sphere.init({
       ...providers,
       network: this.config.network, // required: Sphere.init forwards it to configure the TokenRegistry
+      // This bot never sends or receives tokens. 'none' (sphere-sdk >= 0.17.3)
+      // is the EXPLICIT messaging-only opt-out: no wallet-api session, device
+      // registration, wake socket, mailbox drain, token engine or pv2g2: keys.
+      // Omitting the field entirely still throws INVALID_CONFIG, so a dropped
+      // env var can never be mistaken for this choice. sphere.payments throws
+      // PAYMENTS_NOT_COMPOSED; nothing here touches it.
+      walletApi: 'none',
       autoGenerate: false,
       nametag: this.config.nametag,
       mnemonic: this.config.mnemonic,

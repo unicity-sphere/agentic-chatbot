@@ -9,9 +9,8 @@ const config = loadConfig();
 const log = (msg: string) => console.log(`[unicity-l3] ${msg}`);
 
 async function initSphere() {
-  // Messaging-only bot (group-chat block poster): Nostr transport + the oracle
-  // the v2 engine needs. `network` is required on 0.9.x (testnet2) and the
-  // aggregator apiKey must be injected. No wallet-api wrapper — it moves no money.
+  // Messaging-only bot (group-chat block poster): Nostr transport + the oracle;
+  // the aggregator apiKey must be injected.
   const providers = createNodeProviders({
     dataDir: config.dataDir,
     network: config.network,
@@ -28,6 +27,7 @@ async function initSphere() {
       const result = await Sphere.importFromJSON({
         ...providers,
         network: config.network, // required: every Sphere entry point must forward network
+        walletApi: 'none', // l3 moves no money — see the note on Sphere.init below
         jsonContent: raw,
         nametag: config.nametag,
         groupChat: true,
@@ -55,6 +55,12 @@ async function initSphere() {
   const { sphere, created, generatedMnemonic } = await Sphere.init({
     ...providers,
     network: config.network, // required: Sphere.init forwards it to configure the TokenRegistry
+    // l3 only posts block info to a group chat. 'none' (sphere-sdk >= 0.17.3) is
+    // the EXPLICIT messaging-only opt-out: no wallet-api session, device
+    // registration, wake socket, mailbox drain, token engine or pv2g2: keys.
+    // Omitting the field still throws INVALID_CONFIG, so a dropped env var can
+    // never be mistaken for this choice.
+    walletApi: 'none',
     autoGenerate: false,
     nametag: config.nametag,
     mnemonic: config.mnemonic,
