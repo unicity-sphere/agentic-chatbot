@@ -1,97 +1,213 @@
 # Unicity Glossary
 
 ## Agent
-**Agent** is an “active” *Asset* in Unicity. It generally represents a program or another similar entity. Agents may communicate with each other and the rest of the world off-chain, but they post cryptographic commitments of their state on-chain so that other Agents can verify their claims about their state, particularly the uniqueness of the state. The latter ensures that an Agent can’t claim one state to one party and simultaneously another state to another party. Unicity Agents can be developed using the [Sphere SDK](https://github.com/unicity-sphere/sphere-sdk).
+
+A software system that acts on a user's or organization's behalf. An AI agent may use models, tools and services to make decisions and initiate payments. In current Unicity terminology, an agent is not a special kind of active asset, token or smart contract. Token predicates and validation rules enforce settlement conditions independently of an agent's reasoning.
 
 ## Aggregation Layer
-**Aggregation Layer**, also known as the Uniqueness Oracle, maintains the system state, accepts updates from the *Execution Layer*, commits cryptographic summaries of the system state, along with *Consistency Proofs*, to the *Consensus Layer*, and provides *Inclusion* and *Exclusion* proofs to the *Execution Layer*. Unicity’s Aggregation Layer is implemented as a *Sparse Merkle Tree*.
+
+The infrastructure that records spent-state identifiers in an append-only, sharded radix Sparse Merkle Tree. It supplies inclusion and exclusion proofs and proves that updates preserve existing entries. It does not execute every application's transaction logic.
+
+## ALPHA
+
+An early-participation asset discussed in the community update. Its conversion into the eventual native token is not finalized. Earlier fixed conversion ratios must not be presented as current terms.
 
 ## Asset
-**Asset** in Unicity may be a *Token* or an *Agent*. Each Asset in Unicity has a unique identity.
+
+Something represented by a token: for example currency, a collectible, an identity claim or a position in a pool. A token's cryptographic validity does not by itself establish its market value or the truth of an issuer's external claims.
+
+## Astrid
+
+The runtime inside Unicity AOS. Astrid executes WebAssembly capsules, mediates access through capabilities, routes messages and meters resources. AOS packages the runtime with tools, interfaces and integrations for running AI applications.
+
+## Atomic Swap
+
+An exchange whose conditions ensure that all participating transfers complete or the parties can reclaim their assets. Unicity uses programmable predicates and proofs to coordinate settlement without making an order-matching service a trusted custodian.
 
 ## Authenticator
-**Authenticator** authenticates commitment to the Aggregator Layer. Typically, this is a signature of the commitment’s payload corresponding to the public key from which the commitment’s request identifier has been derived.
+
+Cryptographic evidence, such as a signature, that satisfies an authorization requirement. An authenticator establishes authority under the relevant predicate; the network's uniqueness proofs separately establish that a state has not been spent in a conflicting transition.
+
+## Autonomous Pool
+
+A pool represented by a token containing reserves, outstanding shares and consumed-input information. Anyone can propose a transition, but recipients accept it only if it follows the pool's fixed rules. Separate pools can operate in parallel; updates to one pool still contend for its current state.
 
 ## Blockchain Trilemma
-**Blockchain Trilemma** is a concept, often discussed in the context of Ethereum, describing trade offs in blockchain design regarding decentralization, security, and scalability.
 
-## Byzantine Fault Tolerance
-**Byzantine Fault Tolerance** (**BFT**) is a property of distributed systems to continue operating correctly even when some components behave maliciously.
+The tension between decentralization, security and scalability in architectures where validators replicate transaction execution and state. Unicity reduces this replication by separating recipient validation, uniqueness recording and consensus certification. This does not eliminate availability, implementation or consensus assumptions.
+
+## Byzantine Fault Tolerance and BFT Core
+
+Byzantine fault tolerance is the ability to reach agreement despite some participants failing or acting maliciously, within a protocol's fault and network assumptions. Unicity's BFT Core verifies shard consistency proofs and certifies roots. It maintains the trust base and certified state without an ordinary transaction blockchain.
+
+## Capsule
+
+An installable WebAssembly component in Astrid, accompanied by a manifest declaring its interfaces and requested permissions. Capsules can supply tools, model connections, memory, frontends or workflow components. They access host services through interfaces exposed by the runtime.
+
+## Capability
+
+In Astrid, a scoped authorization to use a resource or perform an operation. Capability enforcement limits what a component may do regardless of what a model asks it to do. Permissions, identity and resource limits complement sandbox isolation.
 
 ## CLOB (Central Limit Order Book)
-**CLOB (Central Limit Order Book)** in the context of Unicity is an agent facilitating the exchange protocol. A party who wants to trade its token transacts it into the address referencing the escrow predicate generated by the CLOB agent. The escrow predicate encodes the trading order exchange and settlement conditions such as exchange rates, time frames, etc; as well as requests for CLOB providing proofs of correct and fair order matching and tokens atomic swap/settlement conditions (trading parties A and B can swap their tokens if both have locked their tokens into escrow predicates). The settlement happens off-chain and between the trading parties that follow SWAP protocol. Multiple parties execute settlements independently from each other and in parallel.
+
+A shared collection of buy and sell orders with matching rules. The whitepaper uses the enshrined EVM partition for applications requiring a single ordered matching queue. Bilateral trades can settle through atomic swaps without requiring a shared order book.
 
 ## Consensus Layer
-**Consensus Layer** is the trust anchor for the other two layers. Its task is to ensure the uniqueness of the history of system state changes, thus eliminating forks that would allow double-spending of assets.
+
+The layer that establishes a unique certified history and live certification tip. The current design combines BFT agreement with Proof of Stake for validator selection and accountability. Certification does not mean that validators execute or learn every private transaction.
 
 ## Consistency Proof
-**Consistency Proof** shows that a data structure has been updated according to pre-agreed rules. Consistency Proofs from the *Aggregation Layer* to the *Consensus Layer* show that the transition from the previous system state to the current one only added new *Asset State Transitions* but did not remove or change any existing *Asset State Transitions*. Unicity currently supports *Hash-Based Proofs*. Transitioning to *Zero-Knowledge Proofs* is planned as a future development.
 
-## Decentralized Autonomous Organizations (DAOs)
-**Decentralized Autonomous Organizations (DAOs)** are Web2 applications where logic is implemented on agents performing verifiable computations on clients’ and interested parties’ machines, rather than on central servers. These agents can store and manipulate tokens.
+Evidence that a new aggregation state extends an earlier state without deleting or modifying previously recorded entries or admitting conflicting registrations. Consistency proofs protect the spent-state registry; application predicates and token-type rules are checked separately by recipients.
+
+## Decentralized Autonomous Organization (DAO)
+
+An organization whose proposal, voting and treasury rules are implemented through verifiable authorization and execution rules. Unicity applications can use programmable tokens, multisignature predicates or contracts on the enshrined EVM partition. An AI agent is not required for a DAO.
 
 ## DEX (Decentralized Exchange)
-**DEX (Decentralized Exchange)** is a set of agents executing the logic of an Automated Market Maker (AMM) and producing verifiable certificates of correct and fair execution. Each liquidity pair is served by a separate agent.
+
+An application for exchanging assets under verifiable settlement rules. Unicity supports designs based on atomic swaps, autonomous pools and shared contracts where ordered state is needed. A protocol design is not evidence that a particular exchange is deployed.
+
+## Enshrined EVM Partition
+
+A certified partition providing an Ethereum-compatible execution environment for shared, ordered state. The whitepaper places governance, staking contracts and native currency here. Its shared execution charges gas; peer-to-peer token transfers use a different access model.
 
 ## Exclusion Proof
-**Exclusion Proof** of an authenticated data structure allows the recipient to verify that an entry is absent from the structure. An Exclusion Proof from Unicity’s *Aggregation Layer* shows that an *Asset*’s state has not been spent (that is, this was the *Asset*’s current state at the time when the proof was generated).
+
+Also called a non-inclusion proof: evidence that a state identifier is absent from a particular certified tree root. It describes that state of the registry, not a permanent promise that the identifier will never be registered.
 
 ## Execution Layer
-**Execution Layer** maintains and evolves the states of individual *Assets*. In Unicity, the Execution Layer is implemented completely off-chain. Each *Asset* is implemented as its own unit within its own execution environment, using tools chosen by the developers of that *Asset*. Only the cryptographic *Authenticators* of *Asset State Transitions* are posted on-chain.
 
-## Finality Gadget
-**Finality Gadget** is a blockchain component using *BFT* principles to provide deterministic finality. Unicity’s Finality Gadget uses a version of the *HotStuff* protocol to achieve high performance.
+The layer where participants construct transactions and recipients verify token histories, predicates, issuance rules and proofs. Most execution occurs off-chain. The enshrined EVM partition serves applications that need shared, ordered execution.
+
+## Finality and Finality Gadget
+
+Finality means that a certified transition is settled under the applicable consensus and verification assumptions. The current whitepaper describes deterministic BFT certification. “Finality gadget” appears in older materials; it should not be used to imply that today's design depends on a separate mining chain.
+
+## Forge
+
+The AOS development workflow for building and connecting capsules into an application. It helps turn an application specification into components that can be run and inspected under Astrid's permissions and resource controls. Generated code still needs review and testing.
 
 ## Hash-Based Consistency Proof
-**Hash-Based Consistency Proof** is a type of *Consistency Proof*. It includes a sample of intermediate hash values from the *SMT* that allows the *Consensus Layer* to verify that the transition from the previous system state to the current one only added new *Asset State Transitions* but did not remove or change any existing *Asset State Transitions*. The size of the Hash-Based Proof is approximately linear in the number of *Asset State Transitions* and logarithmic in the size of the system state.
+
+A proof based on authenticated tree structure and hashes that demonstrates an allowed append-only update. Its cost depends on the changed paths. Succinct consistency proofs can certify the same kind of integrity statement without exposing all of those paths to each verifier.
+
+## History Compression
+
+Using succinct proofs to replace a growing body of validation history with compact evidence. Token-history compression and recursive aggregation of infrastructure consistency proofs address different histories and should not be treated as interchangeable.
 
 ## HotStuff
-**HotStuff** is a leader-based *BFT* consensus protocol designed for high performance and simplicity.
+
+A family of Byzantine fault-tolerant consensus protocols relevant to the design of the BFT Core. It is a consensus mechanism, not a token type or an application agent. Precise implementation details belong to the current consensus specification.
 
 ## Inclusion Proof
-**Inclusion Proof** of an authenticated data structure allows the recipient to verify that an entry is present in the structure. An Inclusion Proof from Unicity’s *Aggregation Layer* shows that an *Asset State Transition* request has been accepted and included in the global system state and thus acts as a receipt of the action that the *State Transition* represents (such as the transfer of the ownership of a *Token*).
+
+Evidence that a state identifier and its associated commitment occur in a particular certified aggregation root. Inclusion is one part of validating a transfer; it does not establish that an arbitrary token obeys its issuance and application rules.
 
 ## Ledger
-**Ledger** in traditional blockchain designs is an append-only record of assets maintained by network nodes.
 
-## Nametag Tokens
-**Nametag Tokens** are addressable self-authenticated data structures encoded within Unicity *Tokens* that map arbitrary names to app-specific values. Unicity ensures that once a name is claimed, it cannot be claimed by someone else.
+A record of states and transitions. Unicity avoids a single shared ledger of all application transactions: a token carries its own validation history, while public infrastructure records compact spent-state entries and certifies roots.
+
+## Mint Reason
+
+The evidence explaining why a token was validly created under its token type's issuance policy. Examples include issuer authorization, a permitted split or proof of locked backing. Recipients recheck issuance rules; a declared supply limit alone does not enforce scarcity.
+
+## Nametag Tokens and Unicity ID
+
+Nametags provide human-readable identifiers that applications can associate with cryptographic identities. In Sphere, an @nametag resolves a recipient's public key through the messaging and identity infrastructure. A resolved nametag does not establish which network the recipient is currently using; sender and recipient must agree on the network.
+
+## Native Currency
+
+The protocol currency described for the enshrined EVM partition, including gas and staking uses. A backed token representation can circulate in the peer-to-peer execution layer, with locking and redemption preserving supply across representations. ALPHA and XP must not be assumed to have a fixed conversion into this currency.
 
 ## Off-chain
-**Off-chain** - operations or data that are not directly recorded on the blockchain. In Unicity, *Assets* and their processing primarily occur off-chain.
+
+Stored or executed outside the consensus-maintained shared state. Off-chain does not mean unverified: Unicity recipients validate token data and proofs locally. Wallet storage and recovery arrangements depend on the product being used.
 
 ## On-chain
-**On-chain** - operations or data that are directly recorded and processed on the blockchain.
+
+Recorded or executed in consensus-certified network state. In Unicity, this normally concerns spent-state commitments and certificates, or shared execution in the enshrined EVM partition. It does not imply that private token histories, prompts or application data are publicly stored.
 
 ## Oracles
-**Oracles**: implemented as a network of agents committing and certifying on some data (like, readings of real-world data, VRN generators, etc).
+
+The term has several meanings. An external-data oracle attests to information from outside the protocol; a signature identifies its source but does not prove the information true. Unicity's uniqueness service answers whether an asset state has been registered as spent. An AOS Oracle connects an external AI agent harness to AOS; it is not a blockchain price feed.
 
 ## Owner Predicate
-**Owner Predicate** is a *Predicate* that defines the conditions for transferring the ownership of a *Token*. In Unicity, the input to an Owner Predicate is a *State Transition* and the output is a verdict whether the transition is allowed. A typical example of Owner Predicate is “Pay to Public Key”. Such a *Predicate* contains the cryptographic public key of the current owner of the *Token* and returns True only if the *State Transition* is correctly signed with the private key corresponding to the public key embedded in the *Predicate*.
+
+The condition that must be satisfied to spend a token's current state. It may require a signature, multiple authorizations or other verifiable conditions. Ownership need not be represented by one fixed public key.
 
 ## Predicate
-**Predicate** is a function that gets some input and returns either True or False. In Unicity, Predicates, such as *Owner Predicates*, are used to define conditions for manipulating *Tokens*.
+
+A rule that evaluates whether a proposed transition meets a spending condition. Predicates operate alongside token-type rules, issuance verification and uniqueness proofs. A model's decision is not a substitute for satisfying these rules.
+
+## Principal
+
+An identity on whose behalf Astrid performs an operation. Principals provide a basis for separating permissions, resources and audit attribution between users, agents and services sharing a runtime.
 
 ## Programmability
-**Programmability** - a term preferred over “smart contracts” in Unicity, encompassing both single-asset programmability (using *Predicates*) and multi-asset programmability (using *Agents*).
 
-## Proof of Stake
-**Proof of Stake** (**PoS**) is a decentralized consensus mechanism where each party’s voting power is determined by the stake it holds in the system.
+The ability to express verifiable spending conditions and state-transition rules. Unicity uses predicates, token types, proof-based verification and, where shared ordering is required, contracts on the enshrined EVM partition.
 
-## Software Development Kit
-**Software Development Kit** (**SDK**) - tools provided for developers to build on Unicity. The State Transition SDK is for manipulating tokens, and the [Sphere SDK](https://github.com/unicity-sphere/sphere-sdk) is for building decentralized applications.
+## Proof of Stake (PoS)
 
-## Sparse Merkle Tree
-**Sparse Merkle Tree** (**SMT**) is an authenticated data structure for managing a dictionary of key-value pairs. It is a specialized form of hash tree that supports issuing both *Inclusion* and *Exclusion* proofs about its contents. In Unicity’s *Aggregation Layer* (also known as Uniqueness Oracle), the hash of the previous state of an *Asset* (including its *Owner Predicate*) is the key and an *Authenticator* of the new state is the value of each entry in the dictionary. Since the dictionary is append-only (new entries can be added to it, but no existing entries can be removed or changed), each *Asset* state can only be spent once.
+The current design for validator selection and economic accountability. Validators bond collateral, voting power is stake-weighted, and objective double-signing evidence can trigger slashing. Staking contracts reside on the enshrined EVM partition. An initial authorized validator set may precede activation of the complete PoS mechanism; TGE alone does not establish activation.
+
+## Recursive Aggregation
+
+Combining shard consistency proofs across rounds, from genesis, into a compact proof of the recorded history's integrity. Verification can establish preservation and uniqueness without trusting validators for those properties. It does not prove data availability, censorship resistance, timely progress or the truth of external inputs.
+
+## Software Development Kit (SDK)
+
+Libraries for integrating a product or protocol. The State Transition SDK deals with token construction, proofs and verification; the Sphere SDK provides wallet, payment and messaging integration; Astrid's development interfaces support capsules and agent applications. Their APIs and guarantees are different. Use documentation for the exact package and version.
+
+## Sparse Merkle Tree (SMT)
+
+An authenticated key-value structure with efficient inclusion and non-inclusion proofs. The current aggregation design uses a sharded radix SMT, partitioning identifiers by key prefix so shards can update and prove their state independently.
+
+## Sphere
+
+Unicity's wallet and communications application. The current Sphere SDK uses wallet-api for durable token inventory and payment delivery, while spending keys remain local. Nostr handles messaging and nametag bindings, not the payment transport. A DIRECT:// identifier is not a supported payment recipient; use an @nametag or the supported chain public key.
 
 ## State Transition
-**State Transition** is a change of state of an *Asset*. Each State Transition in Unicity is eventually registered on-chain to be verifiably unique. State Transitions are represented on-chain via cryptographic *Authenticators*.
+
+A change from one token state to another. The sender satisfies the current spending predicate and obtains uniqueness evidence; the recipient verifies the transition and applicable token rules. Identifiers are derived with fresh randomness so public spent-state entries need not reveal a linkable transaction history.
+
+## Subscription and Gateway
+
+A gateway provides access to aggregation services. The whitepaper describes subscriptions denominated in stable currency, allowing submissions without a separate network charge on every transfer. Provider limits and pricing vary. EVM gas, application charges, bridge charges and external-chain fees are separate.
+
+## TGE (Token Generation Event)
+
+The event associated with launching and distributing the native token. As recorded in the public FAQ reviewed on 2026-10-21, the target is Q2 2027 and updated tokenomics are targeted for Q1 2027. Final supply, allocations, conversion terms, claim mechanics, KYC requirements and exchange listings must come from subsequent official announcements.
 
 ## Token
-**Token** is a “passive” *Asset* in Unicity. It generally represents something of value. Among the attributes of a Token, such as its identity, type, and value, an important one is the *Owner Predicate* that defines the conditions for manipulating the Token. Unicity Tokens can be created and manipulated using the State Transition SDK.
+
+A self-contained cryptographic object carrying its genesis, state and evidence needed to validate ownership and transfers. It can represent value or another application-defined asset. Recipients verify its type and issuance rules as well as authorization and uniqueness evidence.
+
+## Token Type and Unicity Token Standard (UTS)
+
+A definition of the validation and issuance rules recipients enforce for a token. The whitepaper distinguishes UTS-0 blank tokens with no intrinsic value, UTS-1 fungible assets, UTS-2 non-fungible assets, UTS-3 capped-issuance series and UTS-4 pools. UTS-3 enforces a supply cap through a bounded set of genesis states, each usable at most once. A wallet must understand a type before accepting its claims.
+
+## Trust Base
+
+The validator identities, weights and configuration needed to check network certificates. Practical verification uses certificates and the applicable trust base for fast finality. Recursive audit proofs provide a different route for checking historical aggregation integrity against genesis.
 
 ## Unicity
-**Unicity** is a blockchain protocol that enables off-chain, verifiable execution of decentralized applications using agents, with strong cryptographic guarantees. Unicity consists of *Consensus*, *Aggregation* and *Execution* layers.
 
-## Zero-Knowledge Consistency Proof
-**Zero-Knowledge Consistency Proof** is a type of *Consistency Proof*. It uses techniques from Zero-Knowledge (ZK) proof systems to show that the transition from the previous system state to the current one only added new *Asset State Transitions* but did not remove or change any existing *Asset State Transitions*. The size of the Zero-Knowledge Proof is independent of the number of *Asset State Transitions* and the size of the system state.
+A settlement architecture in which assets are held off-chain and validated by recipients, while the network certifies compact evidence preventing conflicting spends. Separating execution, aggregation and consensus allows independent transactions to proceed without replicating all application state across validators.
+
+## Unicity AOS
+
+An environment for AI agents and their tools, data and services. AOS packages Astrid with interfaces, integrations, capsules and development workflows. It provides common permission and audit mechanisms while allowing models and workflows to be replaced.
+
+## Unicity Audit
+
+An integration for anchoring eligible audit evidence to the Unicity Network and returning a verification proof. Astrid's local signed, hash-linked audit trail is not automatically anchored. An anchored commitment protects the integrity of the committed evidence; it does not prove that the recorded claim was true or that an agent's action was appropriate.
+
+## XP
+
+Participation points covered by the community update. Participation is intended to be rewarded, but the XP-to-token ratio and final reward schedule remain undecided in the FAQ reviewed on 2026-10-21.
+
+## Zero-Knowledge and Succinct Consistency Proofs
+
+Cryptographic proofs can certify that an aggregation update preserves the registry's rules without requiring every verifier to replay all updates. The current design describes STARK-based consistency proving and recursive aggregation. Succinctness reduces verification work; the use of zero-knowledge technology does not by itself mean that all transaction or application information is confidential. Unicity's off-chain data model and disclosure rules separately determine who sees token data.

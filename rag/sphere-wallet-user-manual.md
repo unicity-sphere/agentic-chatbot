@@ -1,233 +1,142 @@
 # Sphere Wallet User Manual
 
-Sphere is the official wallet and application for the Unicity ecosystem. It lets you create and manage a Unicity wallet, send and receive tokens on the L3 (Unicity state transition network), chat with other users via encrypted direct messages and group chats, interact with AI-powered marketplace agents, and connect to external dApps.
+## What Sphere does
 
-## Getting Started
+Sphere combines a Unicity wallet with direct messaging, group conversations and connections to applications. You can manage assets, receive and send payments, identify contacts by @nametag, and approve requests from connected applications.
 
-### Creating a New Wallet
+Open the official [Sphere application](https://sphere.unicity.network/). Confirm the website address before entering recovery information. Keep the browser and application up to date.
 
-1. Open Sphere and click **Create New Wallet** on the welcome screen.
-2. You will be asked to choose a **Unicity ID** (also called a nametag). This is a human-readable username (like `@alice`) that other users can use to send you tokens or messages. Enter a name and wait for the availability check (a green checkmark means it's available). You can also skip this step and register a nametag later.
-3. Your wallet is created. A 12-word **recovery phrase** (seed phrase) is generated — **back this up immediately** and store it in a safe place. Anyone with this phrase can restore your wallet and access your funds.
-4. You're now on the main dashboard with your wallet ready to use.
+## Create a wallet
 
-### Restoring a Wallet
+Choose the option to create a wallet and follow onboarding. Sphere generates a recovery phrase, asks you to confirm it, and offers password protection and a downloadable recovery backup. Follow any identity, nametag or access-plan steps shown by the deployment.
 
-If you already have a Unicity wallet, you can restore it:
+Write down the recovery phrase and store it somewhere private and recoverable. Anyone with the phrase can derive the wallet's keys. Do not send it to support, an AI assistant, a website requesting payment, or another wallet user.
 
-- **From Recovery Phrase**: Click **Restore Wallet**, choose **Recovery Phrase**, and enter your 12-word seed phrase. If your wallet had multiple addresses, you'll be shown an address selection screen where you can choose which addresses to import.
-- **From File**: Click **Restore Wallet**, choose **Import from File**, and upload a `.json`, `.dat`, or `.txt` wallet backup file. If the file is encrypted, you'll be prompted for the password.
+Keep the recovery backup as well. The current backup filename is `sphere-wallet-recovery.json`. Backup-file encryption is optional: a file exported without an encryption password contains sensitive recovery material in plaintext. A wallet unlock password and a backup encryption password serve different purposes; do not assume setting one automatically protects every exported file.
 
-After restoring, you can register a new Unicity ID or keep an existing one if it was recovered.
+## Restore an existing wallet
 
-## Wallet Overview
+Choose the restore or import option during onboarding. The current application supports recovery-phrase entry and supported text or JSON wallet backups, including encrypted backups when you supply their password. Bitcoin Core `.dat` wallet files are not supported.
 
-The wallet panel is always visible on the right side of the screen (desktop) or accessible via the **Wallet** tab (mobile).
+For a password-protected backup, first enter the password that decrypts that file. Follow the separate prompt to protect the restored wallet on this device. If a wallet already exists locally, read the replacement or erase prompt carefully and preserve its recovery information before proceeding.
 
-### Balance Display
+The recovery phrase restores the wallet identity and keys. In the current Sphere architecture, token inventory and payment recovery also depend on the wallet service. Restore the correct identity on the correct network and allow the service connection to complete. A missing balance is not a reason to repeat a previous payment or create a new wallet.
 
-At the top of the wallet panel you see your total portfolio balance in USD. Click the **eye icon** to hide or show your balances (this preference is remembered).
+Older imported wallets may lack a recovery phrase. Use the backup options available for that wallet and retain the original supported backup.
 
-### Your Identity
+## Protect, lock and back up the wallet
 
-The **address selector** at the top of the wallet panel shows your current Unicity ID and address. Click it to:
-- **Copy** your address to the clipboard.
-- **Switch** between multiple addresses if you have derived more than one.
-- **Create a new address** by clicking the **New** button — this derives the next HD address and optionally lets you assign a Unicity ID to it.
+Open **Settings → Security** to set or change the wallet password and configure automatic locking. When password protection is enabled, use **Lock Wallet** when leaving the device. Unlocking requires the wallet password.
 
-If you haven't registered a Unicity ID yet, a **Register ID** button appears in the wallet header. Click it to choose and mint a nametag on-chain.
+Use **Backup Wallet** in Settings to inspect the available recovery and export options. Protected wallets require password confirmation before sensitive recovery information is shown or exported. If you encrypt an exported backup, keep its password separately from the file.
 
-### Action Buttons
+Locking protects access on the current device. It does not reverse a payment, revoke a copied recovery phrase or replace a backup. Before logging out, clearing browser storage or replacing a wallet, check that you have usable recovery information.
 
-Below your balance are three action buttons:
-- **Top Up** — Get tokens from the testnet faucet or create a payment request.
-- **Swap** — Exchange one token type for another.
-- **Send** — Send L3 tokens to another user.
+## Select the correct network
 
-### Assets and Tokens Tabs
+Open **Settings → Network** and choose among the networks available in your deployment. The current source distinguishes test networks, including `testnet2`, from mainnet. Mainnet availability can be restricted by deployment configuration.
 
-Two tabs let you view your holdings in different ways:
-- **Assets** — Groups your tokens by coin type. Shows the total amount, USD value, and 24-hour price change for each asset.
-- **Tokens** — Shows individual token units, sorted by newest first.
+Test tokens are for testing and should not be described as real deposits or redeemable assets. Your identity can remain the same across networks, but balances, token inventory and service state are separate. Switching the network does not move assets between networks or bridge them.
 
-## Sending Tokens (L3)
+Agree on the network before sending or receiving. Resolving an @nametag does not prove that the recipient has selected the same network. If an application asks to switch networks, check that the requested network is appropriate for the operation.
 
-1. Click **Send** in the wallet panel.
-2. **Enter recipient**: Type a Unicity ID (like `@bob`) or toggle to "Direct Address" mode and paste a `DIRECT://...` address. The recipient is validated in real time.
-3. **Select asset**: Choose which token type to send from your available assets.
-4. **Enter amount**: Type the amount to send. Click **MAX** to send your entire balance of that token. Optionally add a memo message.
-5. **Confirm**: Review the summary showing amount, asset, and recipient. Click **Confirm & Send**.
-6. Wait for the transaction to be processed. You'll see a success confirmation when complete.
+## Receive a payment
 
-Sphere uses "smart transfer" — it automatically splits tokens if needed to send the exact amount you specified.
+Share your @nametag or the supported Unicity chain public key for the wallet you intend to use. **My Public Keys** in Settings exposes the wallet's public identities; use the chain public key for payments, not a messaging key. Supported chain public keys are compressed hexadecimal keys beginning with `02` or `03`.
 
-## Receiving Tokens (L3)
+Ask the sender to use the same network. Wait for the incoming asset to appear in your balance or transaction activity. An @nametag is a convenient way to resolve the recipient identity; it does not change the payment's validation rules.
 
-Tokens sent to your Unicity ID or direct address arrive automatically. When you receive tokens:
-- A notification appears in the wallet panel.
-- The new tokens animate into your asset/token list.
-- The transfer shows up in your transaction history.
+`DIRECT://` identifiers are used for account identification in integrations such as Quests. They are not supported payment recipients in the current Sphere SDK. If you receive an invalid-recipient error for one, request the recipient's @nametag or chain public key.
 
-To receive tokens, share your **Unicity ID** (e.g., `@alice`) or your **Direct Address** with the sender. You can find and copy these from the address selector dropdown or from **Settings > My Public Keys**.
+## Send a payment
 
-## Payment Requests
+1. Open **Send** and select the asset you want to transfer.
+2. Enter the recipient's @nametag or supported chain public key.
+3. Enter the amount and any optional memo.
+4. Review the recipient, asset, amount and selected network on the confirmation screen.
+5. Confirm once and follow the resulting status in the wallet's activity or pending-transfer indicator.
 
-### Sending a Payment Request
+Use the wallet's recipient validation and review screen to catch mistakes. A valid public key does not establish that it belongs to the intended person. If the wallet warns about a possible duplicate payment, inspect the earlier transfer before confirming another one.
 
-You can ask someone to pay you a specific amount:
-1. Go to **Top Up > Payment Request** or use the payment request feature in an agent chat.
-2. Enter the recipient's Unicity ID or address.
-3. Select the coin and enter the amount.
-4. Optionally add a message explaining what the payment is for.
-5. Click **Send Request**. The recipient will be notified.
+The current payment path uses the wallet API for durable transfer processing and delivery. Nostr provides messaging and nametag resolution; a messaging-relay connection is not the payment transport.
 
-### Receiving a Payment Request
+## Understand pending transfers and delivery
 
-When someone sends you a payment request:
-- A **red badge** appears on the bell icon in the wallet header.
-- The payment request modal opens showing the request details: who sent it, the amount, and any message.
-- Click **Pay Now** to send the requested amount immediately, or **Decline** to reject the request.
-- Processed requests (paid or declined) can be cleared from the history.
+A payment can be certified before delivery to the recipient has completed. **Sent — delivery pending** means that settlement has succeeded and the system is still completing delivery. Do not send the amount again to fix this status.
 
-## Swapping Tokens
+Some interruptions leave the final outcome temporarily uncertain. Sphere keeps transfer checkpoints and resumes the same transfer rather than treating every retry as a new payment. Keep or reopen the wallet, restore connectivity, and inspect the pending-transfer indicator and activity. Allow recovery to finish.
 
-1. Click **Swap** in the wallet panel.
-2. Select the token you want to swap **from** and enter the amount.
-3. Select the token you want to swap **to**.
-4. The exchange rate is displayed live.
-5. Click **Swap Tokens** to execute the trade.
+If a transfer remains unresolved, record the transfer identifier, selected network and displayed status for support. Do not include recovery phrases, private keys or passwords. A temporary error, stale balance or delayed recipient display is not sufficient evidence that no payment occurred.
 
-## Top Up (Testnet Faucet)
+## View balances, assets and activity
 
-On testnet, you can get free tokens:
-1. Click **Top Up** in the wallet panel.
-2. On the **Faucet** tab, click **Request All Coins**.
-3. You'll receive a set of test tokens in various denominations.
+The wallet displays assets held by the current account on the selected network. Open an asset or activity item to inspect the details available in the application. Supported non-fungible assets may also expose metadata or associated content.
 
-Note: You must have a registered Unicity ID to use the faucet.
+Asset names, symbols, images and displayed prices do not by themselves establish issuer legitimacy or redemption rights. Check the asset identity and provenance before treating an unfamiliar token as a known currency.
 
-## Direct Messages (DM Chat)
+If balances appear incomplete, first check the network and wallet identity, then the wallet-service connection and pending transfers. Avoid clearing local data as an initial troubleshooting step.
 
-Sphere includes end-to-end encrypted direct messaging built on the Nostr protocol (NIP-17).
+## Get test tokens and use the test Swap screen
 
-### Starting a Conversation
+On supported test networks, **Top Up → Get test tokens** mints test assets into the wallet. This is a testing facility, not a way to obtain real mainnet funds. The current application disables this self-mint flow on mainnet.
 
-1. Select the **Chat** agent from the agent grid.
-2. Click the **+** button (new conversation) in the sidebar.
-3. Enter the recipient's Unicity ID or public key.
-4. Start typing your message in the input field and press Enter or click Send.
+The current **Swap** screen also uses a test-token minting flow and is restricted to supported test networks and eligible assets. It should not be described as a production exchange or a guaranteed market conversion for bridged or issuer-restricted assets.
 
-### Chat Features
+Choose the source asset, destination asset and amount, then review the displayed result before proceeding. If the screen reports a stopped or partially completed swap, inspect the payment outcome instead of starting another swap. The outgoing leg may already have completed.
 
-- **Conversation list**: The left sidebar shows all your conversations, sorted by most recent. A search bar lets you filter by nametag.
-- **Typing indicator**: Shows when the other person is typing.
-- **Message history**: Scroll up to load older messages.
-- **@mentions**: Click on an @mention in a message to open a new DM with that user.
-- **Fullscreen mode**: Click the expand icon to make the chat take up the full screen. Press Escape to exit.
+## Bridge assets when the module is available
 
-### Mini Chat Bubbles (Desktop)
+Deployments that enable the bridge module offer **Bring assets in** and **Send assets out**. Supported chains, assets and routes come from the current bridge configuration; use the options displayed by the application.
 
-On desktop, a floating chat icon appears in the bottom-left corner of the screen on all pages. It shows:
-- An unread message count badge.
-- Up to 5 conversation bubbles for your most recent chats.
-- Click a bubble to open a mini chat window without leaving your current page.
+For an inbound transfer, select the source network and asset, connect the required external wallet, and follow the approval and lock steps. After the source-chain transaction is accepted, the bridge flow completes issuance of the corresponding Unicity asset. Keep the transaction identifier until completion.
 
-## Group Chat
+If an inbound flow is interrupted after locking, use its pending or resume flow. Where available, locate the existing lock by transaction identifier. Do not lock the same amount again merely because the page was closed or the final balance has not appeared yet.
 
-Sphere supports group messaging through NIP-29 relay-based groups.
+For an outbound transfer, select an eligible bridged asset, destination chain and destination address. Review the quoted fees and receive amount before confirming. The flow burns or consumes the Unicity representation and requests release on the destination chain. Some older assets or vault versions may not be eligible for the current route.
 
-### Joining a Group
+Bridging can involve external-chain fees, confirmations and bridge-service availability. The UI may disable a route when its required service is unavailable. Network switching is not bridging, and a bridge transfer should not be assumed to be instantaneous or free.
 
-1. In the Chat section, switch to the **Global** tab using the mode toggle.
-2. Click **Browse Groups** to see available groups.
-3. Click **Join** on any group you want to participate in.
-4. You can also join a group via an invite link shared by someone else.
+## Send messages and join groups
 
-### Group Chat Features
+Sphere supports direct conversations and group messaging. Start a conversation with a contact or nametag using the messaging interface. Use invitations and the available public or private group controls to join or manage groups.
 
-- **Member list**: Click the member count in the group header to see all members.
-- **Reply to messages**: Hover over a message and click the reply button to create a threaded reply.
-- **@mentions**: Mention other group members; clicking a mention opens a DM with them.
-- **Moderation**: Group admins and moderators can delete messages and kick members.
-- **Leave group**: Right-click or use the menu on a group in the sidebar to leave.
+The messaging stack uses Nostr, including NIP-17 direct messages and NIP-29 groups. Group access settings and direct-message encryption are different mechanisms; do not assume every group has the same confidentiality as a private direct message.
 
-### Creating a Group
+A chat message is not proof that a payment settled. Confirm transfers in wallet activity. Never share recovery information through chat, even with an account claiming to provide support.
 
-Group creation is available to relay administrators. Click **Create Group**, enter a name and description, and the group is created on the relay.
+## Connect Sphere to applications
 
-## IPFS Sync
+An application can request a Sphere connection through a popup or embedded interface. Review the site's origin, requested permissions, network and any signing or payment request shown by Sphere. Approve only the operations you intend to perform.
 
-Sphere can sync your token data to IPFS for backup and cross-device access.
+Open **Settings → Connected Sites** to inspect approved sites and revoke access. This screen also provides controls for network-switch prompts you previously muted. Revoking a connection prevents future use of that approval; it does not reverse completed transactions.
 
-- The **cloud icon** in the header shows your IPFS sync status:
-  - **Green cloud**: Synced successfully.
-  - **Orange spinner**: Sync in progress.
-  - **Gray cloud-off**: IPFS sync is disabled.
-  - **Red dot**: Sync error (hover for details).
-- **Click the icon** to toggle IPFS sync on or off. This preference persists across sessions.
+Some integrations use `unicity-connect://` links to open an application through Sphere. Check the destination and approval details before continuing. A deep link is an entry point to an application, not a reason to bypass confirmation.
 
-When enabled, your token data is automatically synced to IPFS after changes. When you restore a wallet on a new device, your tokens can be recovered from IPFS.
+## Access plans and charges
 
-## Settings
+If your deployment offers subscriptions, inspect **Settings → Subscription** for the current plans, quotas and availability. Plan catalogs can change, and some options may not yet be purchasable.
 
-Access settings by clicking the **three-dot menu** icon in the wallet header.
+The protocol's gateway-subscription model does not imply that every product operation is free. External-chain transactions, bridging and application services can have separate charges. Use the current quote or plan terms displayed for the operation.
 
-### My Public Keys
+## Storage and recovery model
 
-Displays all your identity keys and addresses:
-- **Unicity ID** (`@nametag`)
-- **Direct Address** (`DIRECT://...`) — your L3 address for receiving tokens
-- **Proxy Address** — alternative L3 address format
-- **Chain Pubkey** — 33-byte compressed secp256k1 public key
-- **Transport Pubkey** — Nostr transport key for messaging
+Current Sphere uses wallet-api for token inventory, durable payment intents and delivery. Spending keys remain on the user's device. Availability and recovery of the wallet's token inventory depend on the wallet service as well as access to the correct keys.
 
-Each field has a copy button. There is also a **Lookup** feature where you can search for any user by their Unicity ID or direct address to see all their associated addresses.
+Older instructions describing IPFS synchronization, a cloud-sync icon, Nostr payment delivery or payments to DIRECT:// addresses do not describe the current implementation. Do not use those instructions to diagnose missing funds or configure recovery.
 
-### Backup Wallet
+## Troubleshooting
 
-Two backup options:
-- **Export Wallet File** — Downloads an encrypted JSON file of your wallet. You can set a password for encryption.
-- **Show Recovery Phrase** — Displays your 12-word seed phrase. Write this down and store it securely.
+- **A balance is missing:** check wallet identity, selected network, wallet-service connectivity and pending transfers before changing local storage.
+- **A recipient is rejected:** use an @nametag or compressed chain public key; check for extra spaces and confirm the network with the recipient.
+- **A transfer is pending or delivery is delayed:** let the existing transfer recover and inspect its status. Do not create a replacement payment until the earlier outcome is established.
+- **An encrypted backup will not open:** use the password chosen for that backup file. It may differ from the current wallet unlock password.
+- **Top Up or Swap is unavailable:** these self-mint flows are restricted to supported test networks; not every asset is eligible.
+- **A bridge operation stalls:** preserve its transaction identifiers and use the existing pending operation's resume path. Check the external-chain transaction and service status before repeating any action.
+- **A feature is absent:** check the deployed version and configuration. A feature present in source code or protocol papers may not be enabled in your wallet.
 
-### Logout
+## Source references
 
-Logging out deletes all wallet data from your browser. You will be prompted to backup first:
-- **Backup & Logout** — Opens the backup screen before clearing data.
-- **Logout Without Backup** — Immediately clears all data. Make sure you have your recovery phrase saved before using this option.
-
-## dApp Connect
-
-External applications can connect to your Sphere wallet through the dApp Connect feature.
-
-When an external dApp requests a connection:
-1. A popup window opens showing the dApp's name and the permissions it is requesting.
-2. Click **Approve** to allow the connection or **Deny** to reject it.
-3. Once connected, the dApp can request transactions (sends, payment requests) which open pre-filled in your wallet for your confirmation.
-
-Approved connections are remembered per website so you won't be prompted again for the same dApp.
-
-## Tips and Best Practices
-
-- **Back up your recovery phrase** immediately after creating a wallet. Store it offline in a secure location. Never share it with anyone.
-- **Register a Unicity ID** to make it easy for others to send you tokens and messages. It's much easier to share `@alice` than a long address.
-- **Enable IPFS sync** to back up your token data across devices.
-- **Use the address selector** if you need separate addresses for different purposes — each derived address can have its own Unicity ID.
-- **Check payment requests** regularly — the red bell badge indicates pending requests that need your attention.
-- **Export a wallet backup** periodically, especially before logging out or clearing browser data.
-
-## Keyboard Shortcuts
-
-- **Enter** — Send a message in chat.
-- **Escape** — Exit fullscreen chat mode.
-
-## Glossary
-
-- **Unicity ID / Nametag**: A human-readable username (e.g., `@alice`) registered on-chain. Used for receiving payments and messages.
-- **L3 (Layer 3)**: The Unicity state transition network — a token transfer layer with state proofs.
-- **Direct Address**: An L3 address in `DIRECT://...` format used for receiving L3 tokens.
-- **Recovery Phrase / Seed Phrase**: A 12-word mnemonic that can restore your entire wallet. Keep it secret and safe.
-- **HD Wallet**: Hierarchical Deterministic wallet — a single recovery phrase can derive multiple addresses.
-- **IPFS**: InterPlanetary File System — a decentralized storage network used for token data backup.
-- **Nostr**: A decentralized messaging protocol used for encrypted DMs and token transfers in Sphere.
-- **NIP-29**: A Nostr protocol extension for relay-based group chat.
-- **dApp**: A decentralized application that can connect to your Sphere wallet.
+- [Sphere application source, ccda10c](https://github.com/unicity-sphere/sphere/tree/ccda10c): onboarding, settings, payment screens, network restrictions, connected sites and the optional bridge module.
+- [Sphere SDK source and README, ebd0b63](https://github.com/unicity-sphere/sphere-sdk/tree/ebd0b63): wallet-api payment architecture, delivery recovery, supported recipients, identity and messaging.
+- [Network capabilities](https://github.com/unicity-sphere/sphere/blob/ccda10c/src/config/networkCapabilities.ts): test-money and self-mint restrictions.
+- [Recovery backup generation](https://github.com/unicity-sphere/sphere/blob/ccda10c/src/components/wallet/onboarding/hooks/buildWalletBackup.ts): backup contents and optional encryption.
